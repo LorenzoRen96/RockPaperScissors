@@ -6,6 +6,7 @@
 // Rock beats Scissors
 // Scissors beats Paper
 // Paper beats Rock
+// Laser beats Rock, Paper, and Scissors
 // Enjoy the game and have fun!
 
 
@@ -21,13 +22,13 @@ while (playAgain)
     computerChoice = "";
     action = "";
 
-    while (playerChoice != "rock" && playerChoice != "paper" && playerChoice != "scissors")
+    while (playerChoice != "rock" && playerChoice != "paper" && playerChoice != "scissors" && playerChoice != "laser")
     {
         Console.WriteLine("Enter your choice (rock, paper, or scissors): ");
         playerChoice = Console.ReadLine().ToLower();
     }
 
-    switch (rand.Next(1, 4))
+    switch (rand.Next(1, 5))
     {
         case 1:
             computerChoice = "rock";
@@ -37,6 +38,9 @@ while (playAgain)
             break;
         case 3:
             computerChoice = "scissors";
+            break;
+        case 4:
+            computerChoice = "laser";
             break;
     }
 
@@ -54,9 +58,13 @@ while (playAgain)
             {
                 Console.WriteLine("You lose! Paper beats Rock.");
             }
-            else 
-            { 
+            else if (computerChoice == "scissors")
+            {
                 Console.WriteLine("You win! Rock beats Scissors.");
+            }
+            else
+            {
+                Console.WriteLine("You lose! Laser beats Rock.");
             }
             break;
 
@@ -69,9 +77,13 @@ while (playAgain)
             {
                 Console.WriteLine("It's a tie!");
             }
-            else
+            else if (computerChoice == "scissors")
             {
                 Console.WriteLine("You lose! Scissors beats Paper.");
+            }
+            else
+            {
+                Console.WriteLine("You lose! Laser beats Paper.");
             }
             break;
 
@@ -84,9 +96,24 @@ while (playAgain)
             {
                 Console.WriteLine("You win! Scissors beats Paper.");
             }
-            else
+            else if (computerChoice == "scissors")
             {
                 Console.WriteLine("It's a tie!");
+            }
+            else
+            {
+                Console.WriteLine("You lose! Laser beats Scissors.");
+            }
+            break;
+
+        case "laser":
+            if (computerChoice == "laser")
+            {
+                Console.WriteLine("It's a tie!");
+            }
+            else
+            {
+                Console.WriteLine("You win! Laser beats Rock, Paper, and Scissors.");
             }
             break;
     }
