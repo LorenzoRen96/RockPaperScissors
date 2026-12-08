@@ -40,6 +40,9 @@ while (playAgain)
             break;
     }
 
+    Console.WriteLine($"Computer chose: {computerChoice}");
+    Console.WriteLine($"Your choice: {playerChoice}");
+
     switch (playerChoice)
     {
         case "rock":
@@ -56,5 +59,47 @@ while (playAgain)
                 Console.WriteLine("You win! Rock beats Scissors.");
             }
             break;
+
+        case "paper":
+            if (computerChoice == "rock")
+            {
+                Console.WriteLine("You win! Paper beats Rock.");
+            }
+            else if (computerChoice == "paper")
+            {
+                Console.WriteLine("It's a tie!");
+            }
+            else
+            {
+                Console.WriteLine("You lose! Scissors beats Paper.");
+            }
+            break;
+
+        case "scissors":
+            if (computerChoice == "rock")
+            {
+                Console.WriteLine("You lose! Rock beats Scissors.");
+            }
+            else if (computerChoice == "paper")
+            {
+                Console.WriteLine("You win! Scissors beats Paper.");
+            }
+            else
+            {
+                Console.WriteLine("It's a tie!");
+            }
+            break;
+    }
+
+    Console.WriteLine("Would you like to play again? (y/n): ");
+    action = Console.ReadLine().ToLower();
+    if (action == "y")
+    {
+        playAgain = true;
+    }
+    else 
+    {
+        playAgain = false;
     }
 }
+Console.WriteLine("Thanks for playing! Goodbye!");
