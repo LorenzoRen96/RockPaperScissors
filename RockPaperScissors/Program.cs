@@ -24,7 +24,7 @@ while (playAgain)
 
     while (playerChoice != "rock" && playerChoice != "paper" && playerChoice != "scissors" && playerChoice != "laser")
     {
-        Console.WriteLine("Enter your choice (rock, paper, or scissors): ");
+        Console.WriteLine("Enter your choice (rock, paper, scissors): ");
         playerChoice = Console.ReadLine().ToLower();
     }
 
