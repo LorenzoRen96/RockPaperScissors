@@ -1,1 +1,29 @@
-﻿
+﻿using System;
+
+// Welcome to a simple game of Rock, Paper, Scissors!
+// This program allows you to play against the computer.
+// The rules are simple:
+// Rock beats Scissors
+// Scissors beats Paper
+// Paper beats Rock
+// Enjoy the game and have fun!
+
+
+Random rand = new Random();
+String playerChoice;
+String computerChoice;
+String action;
+bool playAgain = true;
+
+while (playAgain)
+{
+    playerChoice = "";
+    computerChoice = "";
+    action = "";
+
+    while (playerChoice != "rock" && playerChoice != "paper" && playerChoice != "scissors")
+    {
+        Console.WriteLine("Enter your choice (rock, paper, or scissors): ");
+        playerChoice = Console.ReadLine().ToLower();
+    }
+}
