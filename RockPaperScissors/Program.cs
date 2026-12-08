@@ -26,4 +26,35 @@ while (playAgain)
         Console.WriteLine("Enter your choice (rock, paper, or scissors): ");
         playerChoice = Console.ReadLine().ToLower();
     }
+
+    switch (rand.Next(1, 4))
+    {
+        case 1:
+            computerChoice = "rock";
+            break;
+        case 2:
+            computerChoice = "paper";
+            break;
+        case 3:
+            computerChoice = "scissors";
+            break;
+    }
+
+    switch (playerChoice)
+    {
+        case "rock":
+            if (computerChoice == "rock")
+            {
+                Console.WriteLine("It's a tie!");
+            }
+            else if (computerChoice == "paper")
+            {
+                Console.WriteLine("You lose! Paper beats Rock.");
+            }
+            else 
+            { 
+                Console.WriteLine("You win! Rock beats Scissors.");
+            }
+            break;
+    }
 }
